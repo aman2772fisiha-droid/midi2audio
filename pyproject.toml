@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "midi2audio"
+version = "0.1.0"
+description = "Automated pipeline converting multitrack MIDI to production-quality audio using symbolic expressivization, deterministic rendering, and online generative restyle models."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+    "pydantic>=2.6.0",
+    "pyyaml>=6.0.1",
+    "httpx>=0.27.0",
+    "tenacity>=8.2.3",
+    "mido>=1.3.2",
+    "soundfile>=0.12.1",
+]
+
+
+[project.optional-dependencies]
+symbolic = ["pretty_midi>=0.2.10", "miditoolkit>=1.0.1", "music21>=9.1.0"]
+dsp = ["librosa>=0.10.2"]
+refs = ["madmom", "demucs", "matchering"]
+scoring = ["basic-pitch", "laion-clap", "frechet-audio-distance"]
+render = ["pyfluidsynth"]
+dev = ["pytest>=8.0.0", "hypothesis>=6.99.0", "vcrpy>=6.0.0"]
+
+[project.scripts]
+midi2audio = "scripts.run_pipeline:main"
+
+[tool.setuptools.packages.find]
+include = ["m2a*"]

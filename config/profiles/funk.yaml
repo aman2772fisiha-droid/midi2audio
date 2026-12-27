@@ -1,0 +1,12 @@
+# 70s Funk style profile overriding default.yaml
+style_intent: "Tight 70s funk, dry analog room, vintage ribbon mics, punchy compression"
+stage1:
+  groove:
+    swing:
+      ratio: 0.56
+      subdivision: 8
+      applies_to: ["drums", "bass", "comp"]
+stage3:
+  primary_endpoint: stable_audio
+  enable_full_mix_cover: true
+  cover_blend_ratio: 0.25

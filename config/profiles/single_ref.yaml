@@ -1,0 +1,21 @@
+# Single-reference mode: slot a MIDI part into an existing host track
+mode: single_ref
+host_track_path: ""
+target_section_start_s: 0.0
+target_section_end_s: 16.0
+
+single_ref:
+  lattice_mode: snap  # "snap" or "complement"
+  max_displacement_16th: 1.0
+  timbre_policy:
+    drums: host_sampler
+    bass: ddsp
+    comp: restyle
+    lead: ddsp
+    pads: restyle
+
+scoring:
+  mixfit_thresholds:
+    beat_alignment_f1: 0.80
+    max_band_clash: 0.35
+    max_lufs_delta: 4.0

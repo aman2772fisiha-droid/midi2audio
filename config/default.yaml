@@ -1,0 +1,45 @@
+# Default pipeline configuration for midi2audio
+mode: corpus  # "corpus" or "single_ref"
+sample_rate: 48000
+peak_headroom_dbfs: -12.0
+
+stage1:
+  enable_groovae_drums: false
+  enable_midigpt_experimental: false  # CC-BY-NC weights; off by default
+
+stage2:
+  default_renderer: fluidsynth
+  soundfont_path: ""
+  microtonal_mode: false
+
+stage3:
+  primary_endpoint: stable_audio
+  enable_full_mix_cover: false
+  cover_blend_ratio: 0.3
+  chunk_overlap_bars: 2
+  strength_grid: [0.6, 0.7, 0.8, 0.9]
+  seeds_per_config: 2
+
+search:
+  max_endpoint_calls: 40
+  max_usd_estimate: 5.0
+  successive_halving_ratio: 0.25
+
+scoring:
+  hard_floors:
+    rhythm_f1: 0.75
+    note_f1: 0.70
+  weights:
+    drums: {rhythm: 0.45, note: 0.15, clap: 0.20, ref: 0.20}
+    bass: {rhythm: 0.30, note: 0.30, clap: 0.20, ref: 0.20}
+    comp: {rhythm: 0.25, note: 0.35, clap: 0.20, ref: 0.20}
+    lead: {rhythm: 0.20, note: 0.40, clap: 0.20, ref: 0.20}
+    pads: {rhythm: 0.10, note: 0.20, clap: 0.35, ref: 0.35}
+
+mixmaster:
+  lufs_targets:
+    drums: -14.0
+    bass: -16.0
+    comp: -18.0
+    lead: -15.0
+    pads: -20.0
